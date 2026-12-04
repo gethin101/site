@@ -11,9 +11,9 @@
 
     const updateToggle = () => {
       const isDark = root.dataset.theme === 'dark';
-      toggle.textContent = isDark ? 'LIGHT MODE' : 'DARK MODE';
-      toggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-checked', String(isDark));
+      toggle.querySelector('[data-theme-active-icon]').textContent = isDark ? '☾' : '☀';
+      toggle.querySelector('[data-theme-idle-icon]').textContent = isDark ? '☀' : '☾';
     };
 
     updateToggle();

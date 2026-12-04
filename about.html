@@ -186,7 +186,10 @@
       <a href="about.html" class="active" data-nav="about">ABOUT</a>
       <a href="javascript:goRandom()">RANDOM</a>
       <a href="https://github.com/gethin101" target="_blank">SOURCE</a>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">DARK MODE</button>
+      <button class="theme-toggle" type="button" role="switch" data-theme-toggle aria-label="Dark theme" aria-checked="false">
+        <span class="theme-toggle-thumb" aria-hidden="true"><span data-theme-active-icon>☀</span></span>
+        <span class="theme-toggle-idle-icon" data-theme-idle-icon aria-hidden="true">☾</span>
+      </button>
     </nav>
 
     <div class="nav-underline"></div>
