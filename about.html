@@ -159,6 +159,9 @@
     }
   </style>
 
+  <link rel="stylesheet" href="assets/site-theme.css">
+  <script src="assets/site-theme.js"></script>
+
   <script>
     function goRandom() {
       const id = Math.floor(Math.random() * 8) + 1;
@@ -183,6 +186,7 @@
       <a href="about.html" class="active" data-nav="about">ABOUT</a>
       <a href="javascript:goRandom()">RANDOM</a>
       <a href="https://github.com/gethin101" target="_blank">SOURCE</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">DARK MODE</button>
     </nav>
 
     <div class="nav-underline"></div>
@@ -200,7 +204,7 @@
           <source src="assets/videos/about.mp4" type="video/mp4">
         </video>
 
-        <p style="font-size:0.85em; color:#555; margin-top:8px;">
+        <p class="photo-caption" style="font-size:0.85em; color:#555; margin-top:8px;">
           Here is a short clip of the fade-on from my Terminator Eyes project I made for a client in 2026.
         </p>
       </div>

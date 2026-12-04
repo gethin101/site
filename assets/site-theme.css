@@ -1,0 +1,94 @@
+.theme-toggle {
+  height: 100%;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.95em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: #333;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+@media (max-width: 700px) {
+  .theme-toggle {
+    height: 42px;
+    padding: 0 10px;
+    font-size: 0.85em;
+  }
+}
+
+html[data-theme="dark"] body {
+  background: #151a22;
+  color: #e5e7eb;
+}
+
+html[data-theme="dark"] .page {
+  background: #202833;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] .header-title {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .header-subtitle {
+  color: #75aaff;
+}
+
+html[data-theme="dark"] .intro {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .project {
+  border-bottom-color: #3b4654;
+}
+
+html[data-theme="dark"] .project-tech {
+  color: #aab4c2;
+}
+
+html[data-theme="dark"] .project-tech-label {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .skill-block,
+html[data-theme="dark"] .project-gallery {
+  background: #27313e;
+  border-color: #3b4654;
+}
+
+html[data-theme="dark"] .skill-block h3,
+html[data-theme="dark"] .project-gallery-title {
+  color: #83aaff;
+}
+
+html[data-theme="dark"] .skill-image {
+  border-color: #46515f;
+  background: #202833;
+}
+
+html[data-theme="dark"] .about-photo .photo-caption {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .content a,
+html[data-theme="dark"] .intro a,
+html[data-theme="dark"] .about-text a {
+  color: #8db6ff;
+}
+
+html[data-theme="dark"] .content a:hover,
+html[data-theme="dark"] .intro a:hover,
+html[data-theme="dark"] .about-text a:hover {
+  color: #b6d0ff;
+}
