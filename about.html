@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About - Gethin</title>
 
   <!-- Open Sans -->
@@ -122,6 +123,37 @@
 
     .about-text p {
       margin-bottom: 18px;
+    }
+
+    @media (max-width: 700px) {
+      .page { margin: 12px auto; }
+      .header { padding: 20px 20px 0 20px; }
+
+      nav {
+        height: auto;
+        min-height: 42px;
+        flex-wrap: wrap;
+        gap: 0;
+      }
+
+      nav a {
+        height: 42px;
+        padding: 0 10px;
+        font-size: 0.85em;
+      }
+
+      .intro { padding: 18px 20px 10px 20px; }
+
+      .about-content {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .about-photo,
+      .about-text {
+        width: 100%;
+      }
     }
   </style>
 
