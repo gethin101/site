@@ -278,6 +278,12 @@
       object-position: center;
       background: #111;
       display: block;
+      cursor: zoom-in;
+    }
+
+    .gallery-slide:focus-visible {
+      outline: 3px solid #75aaff;
+      outline-offset: -3px;
     }
 
     .gallery-arrow {
@@ -303,6 +309,103 @@
 
     .gallery-arrow.prev { left: 10px; }
     .gallery-arrow.next { right: 10px; }
+
+    .gallery-lightbox {
+      width: min(1100px, calc(100vw - 32px));
+      box-sizing: border-box;
+      max-width: none;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      padding: 18px;
+      border: 1px solid #46515f;
+      border-radius: 12px;
+      background: #161d27;
+      color: #f8fafc;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .gallery-lightbox::backdrop {
+      background: rgba(5, 9, 16, 0.82);
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-figure {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .lightbox-image {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: min(78vh, calc(100vh - 150px));
+      max-height: min(78dvh, calc(100dvh - 150px));
+      margin: 0 auto;
+      border-radius: 6px;
+      background: #080b10;
+      object-fit: contain;
+      touch-action: pan-y;
+    }
+
+    .lightbox-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 0.9em;
+    }
+
+    .lightbox-count {
+      flex: 0 0 auto;
+      color: #b7c5d8;
+      white-space: nowrap;
+    }
+
+    .lightbox-control {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid #52647a;
+      border-radius: 50%;
+      background: #273446;
+      color: #fff;
+      font-size: 1.4em;
+      cursor: pointer;
+    }
+
+    .lightbox-control:hover {
+      background: #315fc0;
+    }
+
+    .lightbox-control:focus-visible {
+      outline: 3px solid #91b9ff;
+      outline-offset: 3px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      z-index: 1;
+      width: 40px;
+      height: 40px;
+      font-size: 1.7em;
+      line-height: 1;
+    }
 
     @media (max-width: 700px) {
       .page { margin: 12px auto; }
@@ -336,8 +439,41 @@
         height: 30px;
       }
 
+      .gallery-lightbox {
+        width: calc(100vw - 20px);
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+        padding: 10px;
+      }
+
+      .lightbox-layout {
+        grid-template-columns: 36px minmax(0, 1fr) 36px;
+        gap: 5px;
+      }
+
+      .lightbox-image {
+        max-height: min(72vh, calc(100vh - 145px));
+        max-height: min(72dvh, calc(100dvh - 145px));
+      }
+
+      .lightbox-control {
+        width: 36px;
+        height: 36px;
+      }
+
+      .lightbox-close {
+        top: -5px;
+        right: -5px;
+      }
+
       .skills-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-track {
+        transition: none;
       }
     }
   </style>
@@ -391,13 +527,34 @@
       random.scrollIntoView({ behavior: 'smooth' });
     }
 
+    const galleryTimers = new WeakMap();
+
     function updateGallery(gallery, index) {
       const track = gallery.querySelector('.gallery-track');
-      const slides = gallery.querySelectorAll('.gallery-slide');
+      const slides = Array.from(gallery.querySelectorAll('.gallery-slide'));
       const count = slides.length;
+      if (!count) return;
+
       const nextIndex = (index + count) % count;
       gallery.dataset.index = nextIndex;
       track.style.transform = `translateX(-${nextIndex * 100}%)`;
+      slides.forEach((slide, slideIndex) => {
+        slide.tabIndex = slideIndex === nextIndex ? 0 : -1;
+      });
+    }
+
+    function stopGalleryAutoSlide(gallery) {
+      const timer = galleryTimers.get(gallery);
+      if (timer != null) clearInterval(timer);
+      galleryTimers.set(gallery, null);
+    }
+
+    function startGalleryAutoSlide(gallery) {
+      if (galleryTimers.get(gallery) != null || gallery.matches(':hover')) return;
+      const timer = setInterval(() => {
+        updateGallery(gallery, Number(gallery.dataset.index) + 1);
+      }, 5000);
+      galleryTimers.set(gallery, timer);
     }
 
     function initGallery(gallery) {
@@ -413,16 +570,113 @@
         updateGallery(gallery, Number(gallery.dataset.index) + 1);
       });
 
-      let autoSlide = setInterval(() => {
-        updateGallery(gallery, Number(gallery.dataset.index) + 1);
-      }, 5000);
+      galleryTimers.set(gallery, null);
+      updateGallery(gallery, 0);
 
-      gallery.addEventListener('mouseenter', () => clearInterval(autoSlide));
-      gallery.addEventListener('mouseleave', () => {
-        autoSlide = setInterval(() => {
-          updateGallery(gallery, Number(gallery.dataset.index) + 1);
-        }, 5000);
+      gallery.addEventListener('mouseenter', () => stopGalleryAutoSlide(gallery));
+      gallery.addEventListener('mouseleave', () => startGalleryAutoSlide(gallery));
+      gallery.addEventListener('focusin', () => stopGalleryAutoSlide(gallery));
+      gallery.addEventListener('focusout', (event) => {
+        const lightbox = document.querySelector('[data-lightbox]');
+        if (!gallery.contains(event.relatedTarget) && !lightbox.open) {
+          startGalleryAutoSlide(gallery);
+        }
       });
+      startGalleryAutoSlide(gallery);
+    }
+
+    function initGalleryLightbox(galleries) {
+      const lightbox = document.querySelector('[data-lightbox]');
+      const lightboxImage = lightbox.querySelector('.lightbox-image');
+      const caption = lightbox.querySelector('.lightbox-caption-text');
+      const count = lightbox.querySelector('.lightbox-count');
+      const closeButton = lightbox.querySelector('.lightbox-close');
+      const previousButton = lightbox.querySelector('.lightbox-prev');
+      const nextButton = lightbox.querySelector('.lightbox-next');
+      let activeGallery = null;
+      let activeSlide = null;
+      let activeIndex = 0;
+      let touchStart = null;
+
+      function showSlide(index) {
+        const slides = activeGallery.querySelectorAll('.gallery-slide');
+        activeIndex = (index + slides.length) % slides.length;
+        updateGallery(activeGallery, activeIndex);
+
+        const slide = slides[activeIndex];
+        activeSlide = slide;
+        lightboxImage.src = slide.currentSrc || slide.src;
+        lightboxImage.alt = slide.alt;
+        caption.textContent = slide.alt;
+        count.textContent = `${activeIndex + 1} / ${slides.length}`;
+      }
+
+      function openLightbox(gallery, index, slide) {
+        activeGallery = gallery;
+        stopGalleryAutoSlide(gallery);
+        slide.focus();
+        showSlide(index);
+        lightbox.showModal();
+        closeButton.focus();
+      }
+
+      galleries.forEach((gallery) => {
+        gallery.querySelectorAll('.gallery-slide').forEach((slide, index) => {
+          slide.setAttribute('role', 'button');
+          slide.setAttribute('aria-label', `Open ${slide.alt} in expanded view`);
+          slide.addEventListener('click', () => openLightbox(gallery, index, slide));
+          slide.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              openLightbox(gallery, index, slide);
+            }
+          });
+        });
+      });
+
+      previousButton.addEventListener('click', () => showSlide(activeIndex - 1));
+      nextButton.addEventListener('click', () => showSlide(activeIndex + 1));
+      closeButton.addEventListener('click', () => lightbox.close());
+
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) lightbox.close();
+      });
+
+      lightbox.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showSlide(activeIndex - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          showSlide(activeIndex + 1);
+        }
+      });
+
+      lightbox.addEventListener('close', () => {
+        const gallery = activeGallery;
+        const slide = activeSlide;
+        activeGallery = null;
+        activeSlide = null;
+        if (gallery) startGalleryAutoSlide(gallery);
+        if (slide) slide.focus();
+      });
+
+      lightboxImage.addEventListener('touchstart', (event) => {
+        const touch = event.touches[0];
+        touchStart = { x: touch.clientX, y: touch.clientY };
+      }, { passive: true });
+
+      lightboxImage.addEventListener('touchend', (event) => {
+        if (!touchStart) return;
+        const touch = event.changedTouches[0];
+        const deltaX = touch.clientX - touchStart.x;
+        const deltaY = touch.clientY - touchStart.y;
+        touchStart = null;
+
+        if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)) {
+          showSlide(activeIndex + (deltaX < 0 ? 1 : -1));
+        }
+      }, { passive: true });
     }
 
     function applyPerformanceMode() {
@@ -458,7 +712,9 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       applyPerformanceMode();
-      document.querySelectorAll('[data-gallery]').forEach(initGallery);
+      const galleries = Array.from(document.querySelectorAll('[data-gallery]'));
+      galleries.forEach(initGallery);
+      initGalleryLightbox(galleries);
       updateNavActiveState();
       window.addEventListener('hashchange', updateNavActiveState);
     });
@@ -760,5 +1016,19 @@ I learnt soldering with help from my dad while building electronic projects. Thi
 
     </div>
   </div>
+  <dialog class="gallery-lightbox" data-lightbox aria-label="Expanded project photo">
+    <div class="lightbox-layout">
+      <button class="lightbox-control lightbox-close" type="button" aria-label="Close photo viewer">&times;</button>
+      <button class="lightbox-control lightbox-prev" type="button" aria-label="Previous photo">&#10094;</button>
+      <figure class="lightbox-figure">
+        <img class="lightbox-image" alt="">
+        <figcaption class="lightbox-caption">
+          <span class="lightbox-caption-text"></span>
+          <span class="lightbox-count" aria-live="polite"></span>
+        </figcaption>
+      </figure>
+      <button class="lightbox-control lightbox-next" type="button" aria-label="Next photo">&#10095;</button>
+    </div>
+  </dialog>
 </body>
 </html>
