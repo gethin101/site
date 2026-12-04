@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gethin Portfolio</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -302,10 +303,23 @@
     .gallery-arrow.next { right: 10px; }
 
     @media (max-width: 700px) {
-      .page { margin: 20px auto; }
+      .page { margin: 12px auto; }
       .header { padding: 20px 20px 0 20px; }
       .intro { padding: 18px 20px 10px 20px; }
       .content { padding: 20px; }
+
+      nav {
+        height: auto;
+        min-height: 42px;
+        flex-wrap: wrap;
+        gap: 0;
+      }
+
+      nav a {
+        height: 42px;
+        padding: 0 10px;
+        font-size: 0.85em;
+      }
 
       .project-image,
       .project-image.float-right,
