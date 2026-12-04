@@ -31,12 +31,14 @@
     }
 
     .header-title {
+      display: inline-block;
       font-size: 2.6em;
       font-weight: 700;
       margin: 0;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       color: #000;
+      text-decoration: none;
     }
 
     .header-subtitle {
@@ -370,9 +372,6 @@
 
     configurePreloads();
 
-    let headerClickCount = 0;
-    let headerClickTimer = null;
-
     function updateNavActiveState() {
       const homeLink = document.querySelector('nav a[data-nav="home"]');
       const skillsLink = document.querySelector('nav a[data-nav="skills"]');
@@ -387,20 +386,6 @@
       const projects = document.querySelectorAll('.project');
       const random = projects[Math.floor(Math.random() * projects.length)];
       random.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function onHeaderTitleClick() {
-      headerClickCount++;
-
-      clearTimeout(headerClickTimer);
-      headerClickTimer = setTimeout(() => {
-        headerClickCount = 0;
-      }, 1500);
-
-      if (headerClickCount >= 5) {
-        headerClickCount = 0;
-        window.location.href = "https://gethingrice.com/nea.html";
-      }
     }
 
     function updateGallery(gallery, index) {
@@ -481,7 +466,7 @@
 <body>
   <div class="page">
     <div class="header">
-  <div class="header-title" onclick="onHeaderTitleClick()">Gethin</div>
+  <a class="header-title" href="index.html">Gethin</a>
   <div class="header-subtitle">COMPUTER SCIENCE PORTFOLIO SITE</div>
 </div>
 
