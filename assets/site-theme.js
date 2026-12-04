@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const savedTheme = localStorage.getItem(storageKey);
 
-  root.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+  root.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
 
   document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('[data-theme-toggle]');
