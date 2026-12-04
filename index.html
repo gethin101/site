@@ -119,6 +119,17 @@
       margin-bottom: 10px;
     }
 
+    .project-tech {
+      margin: -5px 0 12px;
+      color: #666;
+      font-size: 0.84em;
+    }
+
+    .project-tech-label {
+      color: #444;
+      font-weight: 700;
+    }
+
     .project-status {
       display: inline-flex;
       align-items: center;
@@ -484,6 +495,7 @@
       <!-- PROJECT 1 -->
       <div class="project" id="project1">
         <div class="project-title">Terminator Eye System <span class="project-status project-status--complete">Complete</span></div>
+        <div class="project-tech"><span class="project-tech-label">Built with:</span> Raspberry Pi Pico · MicroPython · PWM</div>
         <img src="assets/images/project1.jpeg" alt="Terminator Eye System" class="project-image terminator-image">
         <div class="description">
           This was a Terminator eye system I designed and built for a client. It is built around a raspberry pi pico and is designed to recreate the iconic fade-in, blink and fade-out effect of the real terminator from the movies. My system uses two 3mm red LEDs driven through PWM to create smooth brightness transitions, timed blinks and a clean power-down sequence.
@@ -516,6 +528,7 @@ After the first 45 seconds of animation, if the power-switch is still activated,
       <!-- PROJECT 2 -->
       <div class="project" id="project2">
         <div class="project-title">Gethin Hackpad v1 <span class="project-status project-status--complete">Complete</span></div>
+        <div class="project-tech"><span class="project-tech-label">Built with:</span> XIAO RP2040 · KiCad · Fusion 360</div>
         <img src="assets/images/project2.jpeg" alt="Gethin Hackpad v1" class="project-image w60 float-right">
         <div class="description">
           This was actually my first electronics project than I did with funding from HackClub. I learned about microcontrollers like the XIAO RP2040 which I used for this, as well as how key switches work in terms of wiring and on PCBs. I learned how to use the KiCad software to first import schematics for each component, route copper wiring, assign footprints and finally layout them out on a PCB that I later added silkscreen (printed text) onto. I ran both the ERC & DRC automatic checkers and fixed multiple issues before exporting the gerber files and sending them off to JLCPCB to get them manufactured and shipped to me from China. I designed a case for my Hackpad using the Fusion360 CAD software then got it 3D printed, before learning how to hand solder every electrical connection on the PCB. This project was very fun, I feel I learnt a lot about many different processes and this served as my entrance into the world of electronics and hardware engineering.
@@ -538,6 +551,7 @@ After the first 45 seconds of animation, if the power-switch is still activated,
       <!-- PROJECT 3 -->
       <div class="project" id="project3">
         <div class="project-title">Gethin-75 Keyboard <span class="project-status project-status--complete">Complete</span></div>
+        <div class="project-tech"><span class="project-tech-label">Built with:</span> Raspberry Pi Pico · KMK · CircuitPython · KiCad · Fusion 360</div>
         <img src="assets/images/project3.jpg" alt="Gethin-75 Keyboard" class="project-image w100 no-wrap">
         <div class="description">
           Inspired by many other very cool mechanical keyboards and acting as a step-up from my Hackpad project, I decided to design and build my own custom 75% keyboard. I made this project to build on my understanding of the fundamentals of macro-board fabrication, to improve my PCB design skills by learning many new methods, such as switch matrixes as using KMK firmware, and to become more familiar with modelling parts in CAD for real-use cases such as 3D printing.
@@ -569,6 +583,7 @@ Once the PCB and components arrived, I hand-soldered each and every diode, keysw
       <!-- PROJECT 4 -->
       <div class="project" id="project4">
         <div class="project-title">GG Battle Robot <span class="project-status project-status--in-progress">In progress</span></div>
+        <div class="project-tech"><span class="project-tech-label">Tools &amp; tech:</span> Raspberry Pi Pico 2 W · CircuitPython · Wi-Fi · 3D printing</div>
         <img src="assets/images/project4.png" alt="GG Battle Robot" class="project-image w50">
         <div class="description">
           
@@ -604,6 +619,7 @@ Overall, despite the final result not being perfectly as I originally imagined, 
       <!-- PROJECT 5 -->
       <div class="project" id="project5">
         <div class="project-title">IC 555 Blinky <span class="project-status project-status--complete">Complete</span></div>
+        <div class="project-tech"><span class="project-tech-label">Built with:</span> 555 timer IC · KiCad · Analog components</div>
         <img src="assets/images/project5.gif" alt="IC 555 Blinky" class="project-image w50">
         <div class="description">
 This LED blinker was my first analog project that didn't use any code and worked purely on a 555 timer IC, resistors and 2 capacitors. The circuit runs the 555 in astable mode, which means it continuously fluctuates between high and low states, making the LEDs blink.
@@ -636,6 +652,7 @@ I also incorporated a variable resistor potentiometer into my design which meant
       <!-- PROJECT 6 -->
       <div class="project" id="project6">
         <div class="project-title">Ghost One <span class="project-status project-status--not-built">Not built</span></div>
+        <div class="project-tech"><span class="project-tech-label">Planned tech:</span> ESP32-S3 · KiCad · CC1101 radio · Infrared</div>
         <img src="assets/images/project6.png" alt="Ghost One" class="project-image w60 float-right">
         <div class="description">
          
@@ -662,6 +679,7 @@ The Ghost One project was one I designed with a mate but never actually ended up
       <!-- PROJECT 7 -->
       <div class="project" id="project7">
         <div class="project-title">A1 Mini Camera System <span class="project-status project-status--not-built">Not built</span></div>
+        <div class="project-tech"><span class="project-tech-label">Planned tech:</span> Raspberry Pi Pico 2H · USB HID · Custom G-code · Logitech C270</div>
         <img src="assets/images/project7.png" alt="A1 Mini Camera System" class="project-image w50">
         <div class="description">
 
