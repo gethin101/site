@@ -1,17 +1,24 @@
-.theme-toggle {
+nav {
   position: relative;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   width: 62px;
   height: 32px;
-  margin: 0 8px 0 6px;
   padding: 0 3px;
   border: 0;
   border-radius: 999px;
   background: #d7dce5;
   cursor: pointer;
   transition: background-color 0.2s ease;
+  transform: translateY(-50%);
+  margin: 0;
 }
 
 .theme-toggle::before {
@@ -65,17 +72,25 @@
 }
 
 @media (max-width: 700px) {
+  nav {
+    position: static;
+  }
+
   .theme-toggle {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
     width: 58px;
     height: 30px;
-    margin-left: 6px;
+    margin: 0 10px 0 auto;
+    align-self: center;
   }
 
   .theme-toggle-thumb {
     width: 24px;
     height: 24px;
   }
-
 }
 
 html[data-theme="dark"] .theme-toggle {
